@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12191d">
+  <meta name="description" content="山脊竞速。一条原创山路赛道，两人同场跑一圈。">
+  <title>山脊竞速</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-inner">
+      <div class="identity">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>山脊竞速</strong>
+      </div>
+      <div class="connection-status" id="connection-status" data-kind="connecting" role="status">正在连接</div>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="title-row" aria-labelledby="game-title">
+      <div>
+        <h1 id="game-title">松脊赛道</h1>
+        <p>两人同场跑一圈，依次通过检查点，先冲线获胜。</p>
+      </div>
+      <div class="track-facts"><span>单圈赛</span><span>最多 2 人</span></div>
+    </section>
+    <div class="layout">
+      <section class="course" aria-label="比赛区域">
+        <div class="race-viewport" id="race-viewport">
+          <canvas id="race-canvas" width="1200" height="760" aria-label="松脊赛道画面">你的浏览器暂时无法绘制赛道。</canvas>
+          <div class="race-overlay" id="race-overlay" hidden aria-live="polite"></div>
+          <div class="race-hud" id="race-hud" hidden>
+            <div class="datum"><span>位置</span><b id="hud-place">–</b></div>
+            <div class="datum time"><span>时间</span><b id="hud-time">00:00.000</b></div>
+            <div class="datum"><span>检查点</span><b id="hud-checkpoints">–</b></div>
+            <div class="datum speed"><span>速度</span><b id="hud-speed">0</b></div>
+            <div class="datum boost"><span>推进</span><b id="hud-boost">100%</b></div>
+            <button type="button" class="small-button" id="practice-exit" hidden>退出练习</button>
+          </div>
+        </div>
+        <div class="touch-controls" id="touch-controls" hidden aria-label="触屏操作">
+          <div class="touch-pair">
+            <button type="button" data-control="left" aria-label="左转">←</button>
+            <button type="button" data-control="right" aria-label="右转">→</button>
+          </div>
+          <div class="touch-pair">
+            <button type="button" data-control="brake">刹车</button>
+            <button type="button" data-control="boost">推进</button>
+            <button type="button" class="touch-gas" data-control="throttle">油门</button>
+          </div>
+        </div>
+        <dl class="controls" aria-label="键盘操作">
+          <div><dt>油门</dt><dd><kbd>W</kbd> <kbd>↑</kbd></dd></div>
+          <div><dt>刹车</dt><dd><kbd>S</kbd> <kbd>↓</kbd></dd></div>
+          <div><dt>转向</dt><dd><kbd>A</kbd> <kbd>D</kbd> <span class="key-gap"></span><kbd>←</kbd> <kbd>→</kbd></dd></div>
+          <div><dt>推进</dt><dd><kbd>Space</kbd></dd></div>
+        </dl>
+      </section>
+      <aside class="dashboard" aria-label="房间与赛事">
+        <section class="panel" id="lobby" aria-labelledby="lobby-title">
+          <header class="panel-head">
+            <h2 id="lobby-title">比赛大厅</h2>
+            <p id="practice-only-note" hidden>网页练习版可直接跑一圈。完整运行包支持创建房间邀请队友。</p>
+          </header>
+          <div id="online-forms">
+            <form id="create-form">
+              <label for="create-name">车手昵称</label>
+              <div class="form-line">
+                <input id="create-name" name="name" maxlength="20" placeholder="输入昵称" autocomplete="off" required>
+                <button class="primary" type="submit">创建房间</button>
+              </div>
+            </form>
+            <form id="join-form">
+              <h3>加入朋友的房间</h3>
+              <label for="join-name">车手昵称</label>
+              <input id="join-name" name="name" maxlength="20" placeholder="输入昵称" autocomplete="off" required>
+              <label for="join-code">房间码</label>
+              <div class="form-line">
+                <input id="join-code" name="room" maxlength="6" inputmode="numeric" placeholder="6 位房间码" autocomplete="off" required>
+                <button class="secondary" type="submit">加入</button>
+              </div>
+            </form>
+          </div>
+          <button type="button" class="secondary practice" id="practice-button"><span>单人练习</span><span aria-hidden="true">↗</span></button>
+        </section>
+        <section class="panel" id="room-panel" aria-labelledby="room-title" hidden>
+          <header class="panel-head room-head">
+            <div><h2 id="room-title">我的房间</h2><div class="room-code" id="room-code"></div></div>
+            <button type="button" class="small-button" id="copy-invite">复制邀请</button>
+          </header>
+          <div id="player-list" class="roster"></div>
+          <button type="button" class="primary full" id="ready-button">准备</button>
+          <button type="button" class="link-button" id="leave-button">退出房间</button>
+        </section>
+        <section class="panel" id="results" aria-labelledby="result-heading" hidden>
+          <header class="panel-head"><h2 id="result-heading">比赛结果</h2></header>
+          <div id="result-list"></div>
+          <button type="button" class="primary full" id="rematch-button">再跑一局</button>
+        </section>
+        <p id="notice" role="status" aria-live="polite" hidden></p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

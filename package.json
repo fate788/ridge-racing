@@ -1,0 +1,13 @@
+{
+  "name": "ridge-racing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "山脊竞速 · 实时双人街机赛车",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": { "ws": "8.23.1" }
+}

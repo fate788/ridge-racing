@@ -1,0 +1,13 @@
+{
+  "isolatedBrowserContexts": 2,
+  "bothCarsMoved": true,
+  "sameRoomAfterDisconnect": true,
+  "sameSlotAndCarPosition": true,
+  "raceClockContinued": true,
+  "sameFinalRanking": true,
+  "finishedTimesMs": [
+    15267,
+    19200
+  ],
+  "actualTouchViewport": 390
+}
